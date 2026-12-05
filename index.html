@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
+<html lang="pt-BR"><head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b6ae0"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Colégio JMJ"><meta name="mobile-web-app-capable" content="yes"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Colégio Jesus, Maria e José — Educação Infantil com fé, amor e acolhimento em Votuporanga-SP.">
 <title>Colégio Jesus, Maria e José | Educação Infantil</title>
@@ -306,4 +307,5 @@ r.addEventListener("scroll",()=>{clearTimeout(r._t);r._t=setTimeout(up,60)});
 $("cpv").onclick=()=>go(Math.max(0,cur()-1));$("cnx").onclick=()=>go(Math.min(im.length-1,cur()+1));
 r.tabIndex=0;r.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(Math.min(im.length-1,cur()+1));if(e.key==="ArrowLeft")go(Math.max(0,cur()-1))});up()})();
 </script>
+<script src="pwa.js" defer></script>
 </body></html>
