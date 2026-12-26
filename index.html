@@ -226,6 +226,13 @@ nav .btn.sm{display:inline-flex;align-items:center}
 footer{padding-bottom:96px}#admb{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media(max-width:860px){nav .w{gap:10px;padding:0 16px}.lg{gap:10px}.lg img{width:50px;height:50px;padding:3px}.lg b{font-size:16px;line-height:1.1;text-wrap:balance}.lg small{white-space:nowrap;font-size:9.5px;letter-spacing:.05em;margin-top:3px}nav .btn.sm{padding:12px 15px}}
 .pedido textarea{width:100%;min-height:84px;border:2px solid var(--line);background:var(--campo);color:var(--ink);border-radius:14px;padding:12px 16px;font:600 16px/1.45 Nunito,sans-serif;resize:vertical}
+
+/* aparelho sem 3D: foto da professora no lugar da animação */
+.sem3d .palco canvas,.sem3d .carga{display:none}.sem3d .palco{background-size:cover;background-position:72% 50%}.sem3d .palco-lado .palco{background-position:50% 8%}
+.sem3d[data-clima=dia] .hero .palco{background-image:url(professora/foto-g-dia.webp)}.sem3d[data-clima=dia] .palco-lado .palco{background-image:url(professora/foto-p-dia.webp)}
+.sem3d[data-clima=tarde] .hero .palco{background-image:url(professora/foto-g-tarde.webp)}.sem3d[data-clima=tarde] .palco-lado .palco{background-image:url(professora/foto-p-tarde.webp)}
+.sem3d[data-clima=noite] .hero .palco{background-image:url(professora/foto-g-noite.webp)}.sem3d[data-clima=noite] .palco-lado .palco{background-image:url(professora/foto-p-noite.webp)}
+@media(max-width:860px){.sem3d .hero .palco{background-position:50% 50%}.sem3d[data-clima=dia] .hero .palco{background-image:url(professora/foto-p-dia.webp)}.sem3d[data-clima=tarde] .hero .palco{background-image:url(professora/foto-p-tarde.webp)}.sem3d[data-clima=noite] .hero .palco{background-image:url(professora/foto-p-noite.webp)}}
 </style></head><body>
 <script id="entrada3d">(function(){var H=document.documentElement,n=navigator.connection,K='entrada3d';try{if(sessionStorage.getItem(K)&&!window.__e3dparado)return}catch(e){}
 if(location.hash.length>1||(n&&n.saveData)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -321,8 +328,9 @@ var s=document.createElement('script');s.src='entrada-3d.js?v=1';s.async=true;s.
 <script id="site-data" type="application/json">{"aviso":{"on":false,"txt":""},"vagas":["abertas","abertas","abertas","abertas"],"novidades":[],"equipe":[]}</script>
 <button id="admb" hidden>⚙️ Administração</button>
 <script src="pwa.js" defer></script>
+<script>addEventListener("error",function(e){if(e.target&&e.target.id==="cena3d")document.documentElement.classList.add("sem3d")},true)</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
+<script type="module" id="cena3d">
 /* Professora 3D (personagem ilustrativa). Modelo: Microsoft Rocketbox, Female_Adult_14, licença MIT, Copyright (c) 2020 Microsoft (professora/LICENCA.txt); uniforme, lápis e pipas próprios */
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -501,7 +509,7 @@ try {
     for (const n of ['Spine1', 'Spine2', 'Neck', 'Head', 'REye', 'LEye']) { base[n] = osso[n].quaternion.clone(); pai[n] = osso[n].parent.getWorldQuaternion(new T.Quaternion()); }
     cena.add(g); pronto = true; aviso.remove(); if (!calmo && !window.entradaAtiva) aceno = 1;
   };
-  carregar().catch(e => { console.warn('Personagem não carregou', e); aviso.remove(); });
+  carregar().catch(e => { console.warn('Personagem não carregou', e); document.documentElement.classList.add('sem3d'); aviso.remove(); });
   const eu = new T.Euler(0, 0, 0, 'YXZ'), qa = new T.Quaternion(), qb = new T.Quaternion();
   const girar = (n, x, y, z = 0) => { qa.setFromEuler(eu.set(x, y, z)); qb.copy(pai[n]).invert(); osso[n].quaternion.copy(qb.multiply(qa).multiply(pai[n]).multiply(base[n])); };
   const cara = (n, v) => caras.forEach(o => { const i = o.morphTargetDictionary[n]; if (i !== undefined) o.morphTargetInfluences[i] = v; });
@@ -545,7 +553,7 @@ try {
   let abre = -1; addEventListener('entrada-abre', () => { abre = calmo ? -1 : 0; }); addEventListener('entrada-fim', () => { if (!calmo) aceno = 1; });
   const laco = t => { requestAnimationFrame(laco); if (window.entradaAtiva && !pronto) return; if (!window.__parado && palco && vis.get(palco) > 0 && !document.hidden) quadro(t); };
   requestAnimationFrame(laco); window.__quadro = quadro; window.__olhar = olhar; window.__pronto = () => pronto; window.__aceno = v => aceno = v; window.__caras = caras;
-} catch (e) { console.warn('3D indisponível', e); document.getElementById('carga')?.remove(); }
+} catch (e) { console.warn('3D indisponível', e); document.documentElement.classList.add('sem3d'); document.getElementById('carga')?.remove(); }
 </script>
 <script>// Código que a Administração baixa ou publica: sem a entrada em andamento, que travaria o site publicado
 const SRC=(()=>{const c=document.documentElement.cloneNode(true);c.classList.remove("e3d");c.querySelectorAll("#e3d,script[src^='entrada-3d']").forEach(e=>e.remove());c.querySelectorAll("style").forEach(e=>{if(e.textContent.startsWith("html.e3d"))e.remove()});return "<!DOCTYPE html>\n"+c.outerHTML})();const L="img/logo.webp";document.querySelectorAll("img[data-l]").forEach(i=>i.src=L);const $0=i=>document.getElementById(i);
